@@ -17,6 +17,7 @@ public class ProdutoRepository : IProdutoRepository
     {
        await _context.Produtos.AddAsync(produto);
        await _context.SaveChangesAsync();
+       await _context.Entry(produto).Reference(p => p.Fornecedor).LoadAsync();
        return produto;
     }
 

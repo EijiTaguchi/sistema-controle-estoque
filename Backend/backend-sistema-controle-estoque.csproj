@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <Compile Remove="Services\Interfaces\IProductServices.cs" />
+    <Compile Remove="SistemaEstoque.Tests\**\*.cs" />
   </ItemGroup>
 
   <ItemGroup>

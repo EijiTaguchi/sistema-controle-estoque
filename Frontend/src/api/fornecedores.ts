@@ -1,5 +1,4 @@
 import { api } from "./axios";
-import type { Produto } from "./produtos";
 
 export type Fornecedor = {
     id: number;
@@ -7,8 +6,6 @@ export type Fornecedor = {
     cnpj: string;
     email: string;
     telefone: string;
-    ativo: boolean;
-    Produtos: Produto[];
 }
 
 export type FornecedorPaginado = {
@@ -17,6 +14,13 @@ export type FornecedorPaginado = {
     tamanhoPagina: number;
     totalRegistros: number;
     totalPaginas: number;
+}
+
+export type AtualizarFornecedor = {
+    id: number;
+    nome: string;
+    telefone: string;
+    email: string;
 }
 
 export async function listarFornecedores(
@@ -43,8 +47,32 @@ export async function obterFornecedorPorId(
             id
         },
     });
-    
 
     return response.data;
+}
 
+export async function criarFornecedor(
+    data :{
+        nome: string;
+        cnpj: string;
+        email: string;
+        telefone: string;
+    }): Promise<Fornecedor>{
+    const response = await api.post("/api/Fornecedor", data);
+
+    return response.data;
+}
+
+export async function atualizarFornecedor(
+    data: AtualizarFornecedor
+): Promise<Fornecedor> {
+    const response = await api.put(`/api/Fornecedor/${data.id}`, data);
+    return response.data;
+}
+
+export async function desativarFornecedor(
+    id: number
+): Promise<Fornecedor> {
+    const response = await api.patch(`/api/Fornecedor/${id}/desativar`);
+    return response.data;
 }

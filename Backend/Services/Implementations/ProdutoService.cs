@@ -13,6 +13,10 @@ public class ProdutoService : IProdutoService
         _produtoRepository = produtoRepository;
     }
 
+    public ProdutoService()
+    {
+    }
+
     public async Task<ProdutoDto> AtualizarProdutoAsync(AtualizarProdutoDto dto)
     {
         var produtoExistente = await _produtoRepository.BuscarPorIdAsync(dto.Id);

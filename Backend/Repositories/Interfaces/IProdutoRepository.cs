@@ -21,5 +21,4 @@ public interface IProdutoRepository
     Task<Produto> AdicionarAsync(Produto produto);
     Task<Produto> AtualizarAsync(Produto produto);
     Task<Produto> DesativarAsync(Produto produto);
-
 }

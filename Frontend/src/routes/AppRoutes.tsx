@@ -11,6 +11,9 @@ import { ProtectedRoute } from "../components/auth/ProtectedRoute";
 import DetalhesProduto from "../pages/Produtos/Detalhes";
 import EditarProduto from "../pages/Produtos/Editar";
 import CriarProduto from "../pages/Produtos/Criar";
+import DetalhesFornecedor from "../pages/Fornecedores/Detalhes";
+import EditarFornecedor from "../pages/Fornecedores/Editar";
+import CriarFornecedor from "../pages/Fornecedores/Criar";
 
 
 export default function App() {
@@ -53,6 +56,20 @@ export default function App() {
           <Route
             path="/fornecedores"
             element={<Fornecedores />}
+          />
+          <Route
+            path="/fornecedores/novo"
+            element={<CriarFornecedor />}
+          />
+
+          <Route
+            path="/fornecedores/:id"
+            element={<DetalhesFornecedor />}
+          />
+
+          <Route
+            path="/fornecedores/:id/editar"
+            element={<EditarFornecedor />}
           />
 
           <Route
